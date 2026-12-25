@@ -1,0 +1,817 @@
+{
+  "intervalo": "0 a 2 segundos",
+  "cena": "Calçada do espetinho",
+  "unidade": "metros",
+  "amostras": [
+    {
+      "id": 72,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 3.66205343881779e-15
+    },
+    {
+      "id": 73,
+      "gesto": "andar",
+      "deslocamento": 0.3820751940714289,
+      "deslocamentoMao": 0.1922976940557507
+    },
+    {
+      "id": 74,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 3.972054645195637e-15
+    },
+    {
+      "id": 75,
+      "gesto": "acenar",
+      "deslocamento": 0,
+      "deslocamentoMao": 3.66205343881779e-15
+    },
+    {
+      "id": 77,
+      "gesto": "acenar",
+      "deslocamento": 0,
+      "deslocamentoMao": 3.66205343881779e-15
+    },
+    {
+      "id": 76,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 4.070144838902081e-15
+    },
+    {
+      "id": 80,
+      "gesto": "acenar",
+      "deslocamento": 0,
+      "deslocamentoMao": 4.070144838902081e-15
+    },
+    {
+      "id": 78,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 3.66205343881779e-15
+    },
+    {
+      "id": 79,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 5.0242958677880805e-15
+    },
+    {
+      "id": 81,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.32410687763558e-15
+    },
+    {
+      "id": 83,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.32410687763558e-15
+    },
+    {
+      "id": 82,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.944109290391274e-15
+    },
+    {
+      "id": 84,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.160723346098895e-15
+    },
+    {
+      "id": 85,
+      "gesto": "andar",
+      "deslocamento": 1.5790627724591435,
+      "deslocamentoMao": 1.3391797994893666
+    },
+    {
+      "id": 86,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.944109290391274e-15
+    },
+    {
+      "id": 87,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 0
+    },
+    {
+      "id": 88,
+      "gesto": "acenar",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.32410687763558e-15
+    },
+    {
+      "id": 90,
+      "gesto": "andar",
+      "deslocamento": 1.5764842336274256,
+      "deslocamentoMao": 2.012022827067438
+    },
+    {
+      "id": 89,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 0
+    },
+    {
+      "id": 91,
+      "gesto": "andar",
+      "deslocamento": 1.523659169835457,
+      "deslocamentoMao": 1.3013040040678083
+    },
+    {
+      "id": 92,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 3.6637359812630166e-15
+    },
+    {
+      "id": 93,
+      "gesto": "andar",
+      "deslocamento": 2.4560607826547853,
+      "deslocamentoMao": 2.3673038040347816
+    },
+    {
+      "id": 94,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 9.485749680535094e-16
+    },
+    {
+      "id": 95,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 1.464821375527116e-14
+    },
+    {
+      "id": 96,
+      "gesto": "andar",
+      "deslocamento": 2.1612151817961633,
+      "deslocamentoMao": 2.5233679073165445
+    },
+    {
+      "id": 97,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 1.7763568394002505e-15
+    },
+    {
+      "id": 98,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 1.7763568394002505e-15
+    },
+    {
+      "id": 99,
+      "gesto": "andar",
+      "deslocamento": 0.23400932061390908,
+      "deslocamentoMao": 0.598561384671455
+    },
+    {
+      "id": 100,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 1.478114703655129e-14
+    },
+    {
+      "id": 101,
+      "gesto": "acenar",
+      "deslocamento": 0,
+      "deslocamentoMao": 1.831026719408895e-15
+    },
+    {
+      "id": 102,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.907563005781823e-15
+    },
+    {
+      "id": 103,
+      "gesto": "andar",
+      "deslocamento": 2.4793862531958086,
+      "deslocamentoMao": 2.6602640746219004
+    },
+    {
+      "id": 104,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 8.881784197001252e-16
+    },
+    {
+      "id": 106,
+      "gesto": "andar",
+      "deslocamento": 1.4524893718338205,
+      "deslocamentoMao": 1.4123391941494778
+    },
+    {
+      "id": 107,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 9.930136612989092e-16
+    },
+    {
+      "id": 105,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.191640501203643e-15
+    },
+    {
+      "id": 108,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 8.881784197001252e-16
+    },
+    {
+      "id": 109,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 8.95090418262362e-16
+    },
+    {
+      "id": 111,
+      "gesto": "andar",
+      "deslocamento": 0.8511005974626263,
+      "deslocamentoMao": 1.0216910509946426
+    },
+    {
+      "id": 110,
+      "gesto": "acenar",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.273443782444743e-15
+    },
+    {
+      "id": 112,
+      "gesto": "andar",
+      "deslocamento": 0.9164324181365002,
+      "deslocamentoMao": 0.8996694100951825
+    },
+    {
+      "id": 113,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 4.440892098500626e-16
+    },
+    {
+      "id": 114,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 1.3322676295501878e-15
+    },
+    {
+      "id": 115,
+      "gesto": "andar",
+      "deslocamento": 2.3818637430268956,
+      "deslocamentoMao": 1.7523558056387625
+    },
+    {
+      "id": 116,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 8.881784197001252e-16
+    },
+    {
+      "id": 117,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.136584070361083e-15
+    },
+    {
+      "id": 118,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.160723346098895e-15
+    },
+    {
+      "id": 119,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.17448075233818e-15
+    },
+    {
+      "id": 120,
+      "gesto": "andar",
+      "deslocamento": 0.3172569143332019,
+      "deslocamentoMao": 0.4419081912873536
+    },
+    {
+      "id": 121,
+      "gesto": "andar",
+      "deslocamento": 2.0365884904680094,
+      "deslocamentoMao": 2.7478445234869735
+    },
+    {
+      "id": 122,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 2.6645352591003757e-15
+    },
+    {
+      "id": 123,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 1.4043333874306805e-15
+    },
+    {
+      "id": 124,
+      "gesto": "andar",
+      "deslocamento": 1.3332233912336373,
+      "deslocamentoMao": 1.4742618528502949
+    },
+    {
+      "id": 125,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 0
+    },
+    {
+      "id": 126,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 4.440892098500626e-16
+    },
+    {
+      "id": 127,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 2.1316282072803006e-14
+    },
+    {
+      "id": 128,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.119291619286993e-15
+    },
+    {
+      "id": 129,
+      "gesto": "acenar",
+      "deslocamento": 0,
+      "deslocamentoMao": 8.881784197001252e-16
+    },
+    {
+      "id": 130,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 4.440892098500626e-16
+    },
+    {
+      "id": 131,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 1.5543122344752192e-15
+    },
+    {
+      "id": 132,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 6.280369834735101e-16
+    },
+    {
+      "id": 133,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 1.7763568394002505e-15
+    },
+    {
+      "id": 134,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 8.881784197001252e-16
+    },
+    {
+      "id": 135,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.119291619286993e-15
+    },
+    {
+      "id": 136,
+      "gesto": "andar",
+      "deslocamento": 2.038279533373008,
+      "deslocamentoMao": 2.1184997089370308
+    },
+    {
+      "id": 45,
+      "gesto": "andar",
+      "deslocamento": 1.0253567171823201,
+      "deslocamentoMao": 1.1743524744355558
+    },
+    {
+      "id": 42,
+      "gesto": "andar",
+      "deslocamento": 1.9469479646138743,
+      "deslocamentoMao": 1.6594492339896216
+    },
+    {
+      "id": 49,
+      "gesto": "andar",
+      "deslocamento": 1.3593323517308178,
+      "deslocamentoMao": 1.2442741469216876
+    },
+    {
+      "id": 40,
+      "gesto": "andar",
+      "deslocamento": 0.9944593494521203,
+      "deslocamentoMao": 1.221623694403457
+    },
+    {
+      "id": 50,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 3.972054645195637e-15
+    },
+    {
+      "id": 44,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.160723346098895e-15
+    },
+    {
+      "id": 41,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.944109290391274e-15
+    },
+    {
+      "id": 48,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 3.552713678800501e-15
+    },
+    {
+      "id": 53,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 3.552713678800501e-15
+    },
+    {
+      "id": 55,
+      "gesto": "andar",
+      "deslocamento": 0.2638200353087296,
+      "deslocamentoMao": 0.5745463990779764
+    },
+    {
+      "id": 39,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 4.440892098500626e-15
+    },
+    {
+      "id": 46,
+      "gesto": "acenar",
+      "deslocamento": 0,
+      "deslocamentoMao": 3.552713678800501e-15
+    },
+    {
+      "id": 43,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 8.881784197001252e-16
+    },
+    {
+      "id": 47,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 1.7763568394002505e-15
+    },
+    {
+      "id": 51,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 5.329070518200751e-15
+    },
+    {
+      "id": 52,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 3.552713678800501e-15
+    },
+    {
+      "id": 38,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 0
+    },
+    {
+      "id": 56,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 3.76822190084106e-15
+    },
+    {
+      "id": 59,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 5.0242958677880805e-15
+    },
+    {
+      "id": 54,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 3.552713678800501e-15
+    },
+    {
+      "id": 60,
+      "gesto": "andar",
+      "deslocamento": 0.21201785338054868,
+      "deslocamentoMao": 0.24191544800791456
+    },
+    {
+      "id": 57,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 3.552713678800501e-15
+    },
+    {
+      "id": 58,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 3.66205343881779e-15
+    },
+    {
+      "id": 63,
+      "gesto": "andar",
+      "deslocamento": 1.6038178657833237,
+      "deslocamentoMao": 2.0822978914898793
+    },
+    {
+      "id": 61,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 1.7763568394002505e-15
+    },
+    {
+      "id": 62,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.944109290391274e-15
+    },
+    {
+      "id": 64,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 0
+    },
+    {
+      "id": 65,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 1.7763568394002505e-15
+    },
+    {
+      "id": 67,
+      "gesto": "andar",
+      "deslocamento": 2.476652415012505,
+      "deslocamentoMao": 2.28033225784322
+    },
+    {
+      "id": 66,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 8.881784197001252e-16
+    },
+    {
+      "id": 69,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 3.66205343881779e-15
+    },
+    {
+      "id": 68,
+      "gesto": "servir",
+      "deslocamento": 0,
+      "deslocamentoMao": 3.552713678800501e-15
+    },
+    {
+      "id": 70,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 0
+    },
+    {
+      "id": 71,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 4.070144838902081e-15
+    },
+    {
+      "id": 27,
+      "gesto": "andar",
+      "deslocamento": 1.8574974646345472,
+      "deslocamentoMao": 2.081572427676824
+    },
+    {
+      "id": 137,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 4.965068306494546e-16
+    },
+    {
+      "id": 138,
+      "gesto": "andar",
+      "deslocamento": 1.3306505974753147,
+      "deslocamentoMao": 1.6554983344237262
+    },
+    {
+      "id": 139,
+      "gesto": "acenar",
+      "deslocamento": 0,
+      "deslocamentoMao": 9.155133597044475e-16
+    },
+    {
+      "id": 140,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 1.6800722979961108e-15
+    },
+    {
+      "id": 141,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 5.551115123125783e-16
+    },
+    {
+      "id": 142,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.108895957933346e-15
+    },
+    {
+      "id": 145,
+      "gesto": "andar",
+      "deslocamento": 2.0129716450629784,
+      "deslocamentoMao": 2.4481344881259597
+    },
+    {
+      "id": 143,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.327471962526033e-15
+    },
+    {
+      "id": 146,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.411323404555924e-15
+    },
+    {
+      "id": 144,
+      "gesto": "acenar",
+      "deslocamento": 0,
+      "deslocamentoMao": 0
+    },
+    {
+      "id": 149,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.16416517438997e-15
+    },
+    {
+      "id": 148,
+      "gesto": "acenar",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.16416517438997e-15
+    },
+    {
+      "id": 147,
+      "gesto": "acenar",
+      "deslocamento": 0,
+      "deslocamentoMao": 2.7012892057857034e-15
+    },
+    {
+      "id": 150,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.160723346098895e-15
+    },
+    {
+      "id": 151,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.94721185223203e-15
+    },
+    {
+      "id": 153,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 2.220446049250313e-16
+    },
+    {
+      "id": 154,
+      "gesto": "andar",
+      "deslocamento": 2.294387800854141,
+      "deslocamentoMao": 2.4975725633853556
+    },
+    {
+      "id": 152,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 0
+    },
+    {
+      "id": 155,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 8.881784197001252e-16
+    },
+    {
+      "id": 156,
+      "gesto": "andar",
+      "deslocamento": 1.607058859405595,
+      "deslocamentoMao": 1.4425223253853312
+    },
+    {
+      "id": 157,
+      "gesto": "acenar",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.176198573685038e-15
+    },
+    {
+      "id": 158,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.161583958246238e-15
+    },
+    {
+      "id": 160,
+      "gesto": "andar",
+      "deslocamento": 1.2230630088640766,
+      "deslocamentoMao": 1.2920739334063074
+    },
+    {
+      "id": 159,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 7.161583958246238e-15
+    },
+    {
+      "id": 161,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 4.577566798522237e-16
+    },
+    {
+      "id": 36,
+      "gesto": "andar",
+      "deslocamento": 2.2503988791288223,
+      "deslocamentoMao": 2.4013934012979634
+    },
+    {
+      "id": 37,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 2.5121479338940403e-15
+    },
+    {
+      "id": 34,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 8.881784197001252e-16
+    },
+    {
+      "id": 35,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 2.6645352591003757e-15
+    },
+    {
+      "id": 33,
+      "gesto": "andar",
+      "deslocamento": 2.175741317789782,
+      "deslocamentoMao": 2.154190030937907
+    },
+    {
+      "id": 32,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 0
+    },
+    {
+      "id": 31,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 3.202372833989377e-15
+    },
+    {
+      "id": 30,
+      "gesto": "celular",
+      "deslocamento": 0,
+      "deslocamentoMao": 3.972054645195637e-15
+    },
+    {
+      "id": 28,
+      "gesto": "acenar",
+      "deslocamento": 0,
+      "deslocamentoMao": 2.5121479338940403e-15
+    },
+    {
+      "id": 29,
+      "gesto": "conversar",
+      "deslocamento": 0,
+      "deslocamentoMao": 2.175583928816829e-15
+    }
+  ]
+}

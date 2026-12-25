@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Vozes da rua · Mete Marcha</title>
+<style>
+*{box-sizing:border-box}body{--bg:#101216;--linha:#31363e;--muted:#b2bac5;--verde:#d1fb65;--roxo:#cdb9ff;--laranja:#ffbc89;background:var(--bg);color:#f4f5f7;margin:0;font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+main,header,footer{width:min(1220px,92%);margin:auto}header,.linha,.grupo,.controle,footer,.paginacao,.topo,.seletores,.acoes,.nome,.faixa,.ouvir,.estados{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{border-bottom:1px solid var(--linha);padding:18px 0}.logo{font-size:20px;letter-spacing:-1px;font-weight:950;font-style:italic}.barra{color:#808c99;margin:0 6px}.logo small{font:600 12px/1.4 "Segoe UI",sans-serif;letter-spacing:1.5px}
+button,input,select{font:inherit;color:inherit;min-width:0;border:1px solid #434854;background:#1b1f26;padding:10px 14px;border-radius:10px}button,select{cursor:pointer}button:hover,select:hover{border-color:#c2d28f}button:disabled{opacity:.38;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--verde);outline-offset:3px}button svg{vertical-align:middle;width:18px;height:18px;fill:currentColor;flex-shrink:0}
+#giro{font-size:13px;display:flex;align-items:center;gap:8px;padding:8px 12px}#giro[aria-pressed=true]{background:var(--verde);color:#17210f}
+h1,h2,p{margin:0}h1{font-size:clamp(43px,5.5vw,72px);letter-spacing:-.065em;font-weight:800;line-height:1.05}h2{font-size:25px;letter-spacing:-.035em}p,small{color:var(--muted)}.topo{margin:27px 0 22px;align-items:end}.topo p{margin-top:8px}.legenda,.id,.estado,label,.selo{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px}.estados{gap:18px}.estados b{font-size:23px;letter-spacing:-.7px;line-height:1.1}.estados div{display:grid;gap:4px}.estados small{font-size:13px;white-space:nowrap}
+.studio{border:1px solid #414755;border-radius:21px;position:relative;overflow:hidden;padding:24px 26px;background:radial-gradient(ellipse at right top,#403655 0,#242936 44%,#1b2229 92%)}
+.miolo{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,40%);align-items:center;gap:28px}.nome{justify-content:flex-start;gap:9px;flex-wrap:wrap}.id{font-family:Consolas,monospace;color:#c7d3df}.estado{color:var(--verde);font-size:10px;letter-spacing:.9px}.reserva{color:var(--laranja)}#origem{color:#c7c9d3;font-size:13px}
+#frase{font-size:clamp(26px,3vw,40px);line-height:1.2;letter-spacing:-.035em;margin:15px 0;overflow-wrap:anywhere;font-weight:700}#detalhe{font-size:13px;max-width:660px;color:#c4cbd4}#detalhe strong{color:#ffe3ca;font-weight:650}
+.botoes{display:grid;gap:10px}.acoes{gap:10px}.ouvir{flex:1;text-align:left;justify-content:flex-start;padding:15px;border-color:transparent;gap:10px;color:#181d12;line-height:1.3}.ouvir svg{width:23px;height:23px}.ouvir b{font-size:21px;letter-spacing:-.5px}.ouvir span{font-size:13px;display:grid}.ouvir.sp{background:var(--verde)}.ouvir.rj{background:var(--roxo)}.ouvir:hover{filter:brightness(1.07)}.ouvir:disabled{background:#343640;color:#d8d9df;opacity:.86;border-color:#686a78}.par button:disabled{color:#b7bbc6;opacity:.69;text-decoration:line-through}.par button:disabled svg{opacity:0}#ausentes{color:#ffce9f;font-size:13px;margin-top:7px}#cobertura{color:#e2e8ed}.ouvir[aria-pressed=true]{box-shadow:0 0 0 2px #20252d,0 0 0 4px #f4f5f7}
+#comparar{background:#151823a1;border:1px solid #78819b;font-weight:650;padding:9px}#comparar:hover{border-color:#f4f5f7}
+.controle{border-top:1px solid #ffffff24;padding-top:15px;margin-top:21px;gap:14px}.controle button{background:#11151a87;border-color:#646d77;padding:9px}.controle #principal{border:0;background:#eff2f4;color:#101216;width:45px;height:45px;border-radius:50%;display:grid;place-items:center}.controle #principal svg{width:22px;height:22px}
+.faixa{flex:1;min-width:0;gap:9px}.tempo{font:13px/1.35 Consolas,monospace;color:#d6dbe1;white-space:nowrap}#ponto{height:23px;min-width:30px;flex:1;margin:0;accent-color:#d9f598;padding:0;cursor:pointer}
+#status{font-size:13px;line-height:1.35;max-width:38%;text-align:right;color:#e3e9ef}#status.erro{color:#ffbd9f}
+.nota{font-size:13px;margin:10px 2px 26px}.catalogo{margin-bottom:14px}.grupo{gap:6px;justify-content:flex-start}.grupo button{padding:7px 13px;background:transparent;border-color:#363e47;font-size:14px;white-space:nowrap}
+.grupo button[aria-pressed=true]{background:#ebeff4;color:#151a22;font-weight:600;border-color:transparent}.grupo button[data-voz=SP][aria-pressed=true]{background:var(--verde)}.grupo button[data-voz=RJ][aria-pressed=true]{background:var(--roxo)}
+.filtros{display:grid;grid-template-columns:minmax(195px,1.25fr) minmax(185px,1fr) minmax(150px,.68fr) auto;gap:11px;align-items:end}
+label,.campo{display:grid;gap:6px;color:var(--muted);min-width:0}label>*{font-size:15px;text-transform:none;font-weight:400;letter-spacing:0;height:44px;width:100%;color:#fff}#vozes{height:44px}#vozes button{height:100%}
+.seletores{margin:16px 0 8px;color:#c2cbd4;font-size:14px}#limpar{border:none;background:transparent;font-size:14px;padding:7px 0;color:#e3e9ef;text-decoration:underline;text-underline-offset:4px}
+.registro{display:grid;grid-template-columns:76px minmax(0,1fr) 131px auto;border-top:1px solid var(--linha);align-items:center;gap:16px;padding:15px 12px}
+.registro[aria-current=true]{background:#232831;box-shadow:inset 3px 0 var(--verde);border-radius:6px}.registro[aria-current=true].aviso{box-shadow:inset 3px 0 var(--laranja)}
+.registro .id{font-size:13px}.escolher{display:grid;text-align:left;padding:0;color:inherit;background:transparent;border:0;gap:2px;overflow-wrap:anywhere}.escolher b{font-weight:600;font-size:17px}.escolher:hover b{color:#dcfc8c}.escolher small{font-size:13px}.par{display:flex;gap:7px}
+.par button{font-size:13px;font-weight:700;padding:7px 12px}.par svg{width:13px;height:13px;margin-right:5px;vertical-align:-1px}.corSP{color:var(--verde)}.corRJ{color:var(--roxo)}
+.paginacao{margin:20px 0 35px;justify-content:center}.paginacao select{width:auto}footer{border-top:1px solid var(--linha);padding:18px 0 28px;color:var(--muted);font-size:13px}
+dialog{width:min(450px,93vw);padding:24px;border:1px solid #6c6159;border-radius:18px;background:#1c2026;color:#f7f8fa}
+dialog::backdrop{background:#060709cc}dialog h2{margin:11px 0 7px;line-height:1.2}dialog p{font-size:15px;margin:12px 0}#confirmar{background:#ffcfaa;color:#201b17;font-weight:700}#vazio{padding:24px 0}
+@media(max-width:970px){.filtros{grid-template-columns:repeat(2,minmax(0,1fr))}#vozes button{flex:1}.miolo{gap:18px}.studio{padding:21px}.registro{grid-template-columns:68px minmax(0,1fr) 111px auto;gap:11px}.topo{align-items:center}.estados{gap:12px}.estados b{font-size:20px}.estados small{font-size:12px}}
+@media(max-width:760px){.miolo{display:block}.botoes{margin-top:19px}.topo{display:block;margin:21px 0 16px}.estados{justify-content:flex-start;gap:23px;margin-top:16px}.estados div{display:flex;gap:6px;align-items:baseline}.estados small{font-size:13px}.estados b{font-size:17px}.registro{grid-template-columns:64px minmax(0,1fr) auto;gap:4px 9px;padding:12px 9px}.registro .estado{grid-row:1;grid-column:2}.registro .par{grid-row:1;grid-column:3}.escolher{grid-row:2;grid-column:1/-1}.escolher b{font-size:16px}.controle{flex-wrap:wrap;gap:10px}#status{flex-basis:100%;max-width:100%;text-align:left}.catalogo{flex-wrap:wrap}.studio{padding:18px}.logo small,.barra{display:none}.logo{font-size:17px}.nota{margin-bottom:22px}.par button{padding:7px 10px}}
+@media(max-width:520px){header{padding:14px 0}#giro{padding:7px 9px;font-size:12px}.topo p{font-size:14px}.estados{gap:12px;flex-wrap:wrap}.estados b{font-size:16px}.estados small{font-size:12px}.estados div{gap:4px}.ouvir{padding:11px 9px;gap:7px}.ouvir b{font-size:18px}.ouvir span{font-size:12px}.ouvir svg{width:20px}#origem{width:100%;font-size:12px}.studio{padding:16px}.filtros label:first-child,.filtros label:nth-child(2){grid-column:1/-1}.filtros{grid-template-columns:minmax(118px,1fr) minmax(160px,1fr);gap:9px}.filtros select{padding:8px 5px;font-size:14px}#vozes{gap:4px}#vozes button{padding:7px 5px;font-size:13px}.registro{grid-template-columns:51px minmax(0,1fr) auto;gap:6px}.registro .estado{font-size:10px;letter-spacing:.3px}.registro .id{font-size:12px}.paginacao{gap:6px}.paginacao>*{font-size:14px;padding:10px 8px}.par button{padding:7px 8px}.grupo button{padding:7px 11px}.tempo{font-size:12px}.controle{margin-top:15px}.controle #principal{width:39px;height:39px}.faixa{gap:6px}}
+</style></head>
+<body><header><div class="logo"><span data-marca>Mete Marcha</span> <span class="barra">/</span><small>ESTÚDIO DE VOZ</small></div><button id="giro" aria-pressed="false" aria-label="Testar giro de moto, 12 segundos"><svg viewBox="0 0 24 24"><path d="M1 17a11 11 0 0 1 22 0v2H1zm2 0h18a9 9 0 0 0-18 0zm7-2 7-6-4 8z"/></svg><span>Testar giro · 12 s</span></button></header><nav aria-label="Projeto" style="display:flex;flex-wrap:wrap;gap:18px;padding:12px 0"><a href="Revisao-de-girias.html">Revisão das gírias</a><a href="Vocabulario.html">Vocabulário</a><a href="index.html">Jogar na avenida</a></nav>
+<main><div class="topo"><div><h1>Vozes da rua</h1><p>Escolha uma fala e compare as interpretações de São Paulo e do Rio.</p></div><div class="estados"><div><b id="total">—</b><small>entradas</small></div><div><b id="permitidos">—</b><small>liberadas</small></div><div><b id="reservas">—</b><small>só consulta</small></div></div></div>
+<section class="studio" aria-label="Reprodução do trecho">
+<div class="miolo"><div><div class="nome"><span id="codigo" class="id"></span><span class="estado" id="uso"></span><span id="origem"></span></div><h2 id="frase">Carregando catálogo…</h2><p id="detalhe"></p><p id="ausentes"></p></div>
+<div class="botoes"><div class="acoes"><button class="ouvir sp" id="tocarSP" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></svg><span><b>A · SP</b>São Paulo</span></button>
+<button class="ouvir rj" id="tocarRJ" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></svg><span><b>B · RJ</b>Rio de Janeiro</span></button></div>
+<button id="comparar">Comparar A → B</button></div></div>
+<div class="controle"><button id="principal" aria-label="Reproduzir"></button><div class="faixa"><span class="tempo" id="tempo">0,0 s</span><input id="ponto" aria-label="Posição no trecho" type="range" min="0" max="1000" step="1" value="0"><span class="tempo" id="duracao">—</span></div>
+<button id="parar" aria-label="Parar reprodução" title="Parar"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/></svg></button><span id="status" role="status" aria-live="polite"></span></div></section>
+<p class="nota"><span id="cobertura"></span>Os tempos são estimativas do roteiro. A pronúncia e os cortes podem variar, inclusive com o início ou fim de outra fala. Itens de consulta exigem confirmação individual.</p>
+<section><div class="linha catalogo"><h2>Catálogo</h2><div class="grupo" id="abas"><button data-modo="tudo" aria-pressed="true">Tudo</button><button data-modo="falas" aria-pressed="false">100 falas</button><button data-modo="termos" aria-pressed="false">Glossário</button></div></div>
+<div class="filtros"><label>Buscar<input type="search" id="q" placeholder="Palavra, frase ou código" autocomplete="off"></label>
+<label>Seção<select id="secao"><option value="">Todas as seções</option></select></label>
+<label>Curadoria<select id="curadoria"><option value="tudo">Todos os usos</option><option value="sim">Liberadas</option><option value="nao">Só consulta</option></select></label>
+<div class="campo"><span class="legenda">Voz na lista</span><div id="vozes" class="grupo"><button data-voz="ambas" aria-pressed="true">Ambas</button><button data-voz="SP" aria-pressed="false">SP</button><button data-voz="RJ" aria-pressed="false">RJ</button></div></div></div>
+<div class="seletores"><span id="resumo" aria-live="polite"></span><button id="limpar">Limpar filtros</button></div>
+<div id="lista"></div>
+<div class="paginacao"><button id="ant">← Voltar</button><select id="pag" aria-label="Página"></select><button id="prox">Avançar →</button></div>
+</section>
+</main><footer>Curadoria editorial do jogo. Uma expressão liberada depende do contexto da cena. Esta seleção não substitui uma avaliação jurídica.</footer>
+<dialog id="aviso" aria-labelledby="alerta"><span class="estado reserva">Somente consulta</span><h2 id="alerta"></h2><p id="motivo"></p><p id="alternativa"></p><p>Esta escuta é individual e não ativa a comparação automática.</p><div class="linha"><button id="cancelar">Cancelar</button><button id="confirmar">Ouvir uma vez</button></div></dialog>
+<script src="Banco.js"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),todos=s=>Array.from(document.querySelectorAll(s)),fmt=n=>n.toLocaleString('pt-BR'),seg=n=>Math.max(0,n).toFixed(1).replace('.',',')+' s';
+const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const icone=p=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(p?'M5 3h5v18H5zm9 0h5v18h-5z':'M5 3v18l16-9z')+'"/></svg>';
+const el=(tag,texto,classe)=>{const e=document.createElement(tag);if(texto!=null)e.textContent=texto;if(classe)e.className=classe;return e};
+const avisar=(texto,erro=false)=>{$('#status').textContent=texto;$('#status').classList.toggle('erro',erro)};
+function faixa(url){const a=new Audio();a.preload='none';a.src=url;return a}
+const audios={SP:faixa('SP.mp3'),RJ:faixa('RJ.mp3'),giro:faixa('Giro.mp3')};
+const falado=e=>{const i=Number(e.id.slice(1));return i>=1480&&i<=1579};
+const banco=(Array.isArray(window.banco)?window.banco:[]).map(e=>({...e,inicio:Number(e.inicio),fim:Number(e.fim),automatico:e.automatico===true,grupo:e.grupo||'Outras entradas'})).sort((a,b)=>Number(falado(b))-Number(falado(a))||a.id.localeCompare(b.id));
+const porId=new Map(banco.map(e=>[e.id,e])),pesquisa=new Map(banco.map(e=>[e.id,norm([e.id,e.termo,e.grupo].join(' '))]));
+const inicioVoz=(e,v)=>Number(e['inicio'+v]??e.inicio);
+const dur=e=>Math.max(0,e.fim-e.inicio),valido=e=>!!e&&Number.isFinite(e.inicio)&&Number.isFinite(e.fim)&&e.inicio>=0&&e.fim>e.inicio;
+const pode=(e,v)=>valido(e)&&(v==='SP'||v==='RJ')&&e[v.toLowerCase()]!==false&&Number.isFinite(inicioVoz(e,v))&&inicioVoz(e,v)>=0;
+const tem=e=>pode(e,'SP')||pode(e,'RJ'),duas=e=>pode(e,'SP')&&pode(e,'RJ');
+const avisoFalta=e=>!valido(e)?'Tempos indisponíveis.':!tem(e)?'Nenhuma voz disponível para esta entrada.':!pode(e,'SP')?'SP indisponível. Esta entrada tem apenas a voz do Rio.':!pode(e,'RJ')?'RJ indisponível. Esta entrada tem apenas a voz de São Paulo.':'';
+const faltas=['SP','RJ'].map(v=>[v,banco.filter(e=>!pode(e,v)).length]).filter(([v,n])=>n>0);
+$('#cobertura').textContent=faltas.map(([v,n])=>v+' indisponível em '+fmt(n)+(n===1?' entrada. ':' entradas. ')).join('');
+let selecionado=null,atual=null,lista=[],modo='tudo',regiao='ambas',ultima='SP',pagina=0,pendente=null,desloc=0,relogio=0;
+const quantidade=20;
+function progresso(pos){
+ const d=selecionado&&valido(selecionado)?dur(selecionado):0;desloc=Math.min(d,Math.max(0,pos));
+ $('#ponto').value=d?desloc/d*1000:0;$('#tempo').textContent=seg(desloc);$('#duracao').textContent=d?seg(d):'—'
+}
+function controles(){
+ const tocando=!!atual&&!atual.pausado;
+ $('#principal').innerHTML=icone(tocando);$('#principal').setAttribute('aria-label',tocando?'Pausar':'Reproduzir');$('#principal').disabled=!atual&&!tem(selecionado);
+ $('#giro').setAttribute('aria-pressed',String(atual?.voz==='giro'));$('#giro span').textContent=atual?.voz==='giro'?'Parar giro':'Testar giro · 12 s';
+ for(let v of ['SP','RJ']){$('#tocar'+v).setAttribute('aria-pressed',String(atual?.voz===v));const btn=$('#tocar'+v);btn.disabled=!pode(selecionado,v);btn.title=btn.disabled?v+' indisponível para este trecho':(v==='SP'?'Tecla A':'Tecla B');btn.querySelector('span').lastChild.textContent=btn.disabled?'Indisponível':v==='SP'?'São Paulo':'Rio de Janeiro'}
+ $('#comparar').disabled=!duas(selecionado)||!selecionado?.automatico;
+ $('#comparar').textContent=!duas(selecionado)?'Comparação indisponível':selecionado&&!selecionado.automatico?'Somente escuta individual':atual?.ab?'Comparando A → B':'Comparar A → B';
+ $('#ponto').disabled=!tem(selecionado)||atual?.voz==='giro';
+}
+function parar(limpar=true){
+ clearTimeout(relogio);let s=atual;atual=null;
+ if(s){s.a.muted=true;s.a.pause();s.a.onended=null;s.a.onerror=null;s.a.ontimeupdate=null;s.a.onplaying=null;s.a.onseeked=null;s.a.onloadedmetadata=null}
+ if(limpar)progresso(0);controles()
+}
+function escolher(e){
+ if(!e)return;parar();selecionado=e;progresso(0);controles();
+ $('#frase').textContent=e.termo;$('#codigo').textContent=e.id;$('#origem').textContent=e.grupo;
+ $('#uso').textContent=e.automatico?'Liberada':'Só consulta';$('#uso').classList.toggle('reserva',!e.automatico);
+ $('#detalhe').textContent=e.automatico?'Escolha a voz A, a voz B ou escute as duas em sequência.':e.motivo||'Uso reservado à consulta individual.';
+ if(!e.automatico&&e.alternativa)$('#detalhe').append(el('strong',' Sugestão — '+e.alternativa));
+ $('#ausentes').textContent=avisoFalta(e);
+ avisar(!tem(e)?'Áudio indisponível.':e.automatico?'Pronto para ouvir':'Confirme uma voz para ouvir.',!tem(e));
+ for(let b of todos('.registro'))b.setAttribute('aria-current',String(b.dataset.id===e.id))
+}
+function erro(s,msg){
+ if(atual!==s)return;parar();avisar(msg||'Não foi possível abrir '+(s.voz==='giro'?'Giro':s.voz)+'.mp3 na pasta deste player.',true)
+}
+function encerrar(s){
+ if(atual!==s)return;
+ const segunda=s.ab&&duas(s.e)&&s.voz==='SP'&&s.e?.automatico===true&&s.e===selecionado;
+ parar(false);
+ if(segunda){reproduzir(s.e,'RJ',true,0);return}
+ if(s.e)progresso(dur(s.e));avisar(s.voz==='giro'?'Teste de giro concluído.':s.ab?'Comparação concluída.':'Trecho concluído · '+s.voz)
+}
+function vigiar(s){
+ if(atual!==s||s.pausado)return;
+ clearTimeout(relogio);
+ const a=s.a,t=a.currentTime;
+ if(!a.seeking&&a.readyState>=2){
+  if(t>=s.fim-.012){encerrar(s);return}
+  if(t>=s.inicio-.02&&t>=s.alvo-.04){
+   a.muted=false;
+   if(!s.tocou){s.tocou=true;avisar(s.voz==='giro'?'Teste do motor':s.ab?(s.voz==='SP'?'A · SP, depois B · RJ':'B · RJ'):'Tocando · '+s.voz)}
+   if(s.e)progresso(t-s.inicio)
+  }else a.muted=true
+ }
+ relogio=setTimeout(()=>vigiar(s),Math.max(8,Math.min(42,(s.fim-t)*1000-8)))
+}
+function iniciar(s){
+ if(atual!==s)return;s.pausado=false;s.tocou=false;avisar('Abrindo áudio…');controles();
+ try{
+  const r=s.a.play();
+  if(r)r.then(()=>vigiar(s)).catch(e=>{if(atual===s)erro(s,e.name==='NotAllowedError'?'Toque no botão da voz para liberar o áudio.':null)});
+  else vigiar(s)
+ }catch{erro(s)}
+}
+function reproduzir(e,voz,ab,offset=0,confirmado=false){
+ if(voz!=='giro'&&(!pode(e,voz)||(ab&&!duas(e))||(!e.automatico&&(!confirmado||ab))))return;
+ parar(false);const a=audios[voz],inicio=e?inicioVoz(e,voz):0,fim=e?inicio+dur(e):12;
+ if(e){ultima=voz;if(offset>dur(e)-.05)offset=0;progresso(offset)}
+ const s=atual={e,voz,a,inicio,fim,ab,alvo:inicio+offset,pausado:false,tocou:false};
+ a.muted=true;a.onerror=()=>erro(s);a.onended=()=>encerrar(s);a.onplaying=a.ontimeupdate=a.onseeked=()=>vigiar(s);
+ function posicionar(){
+  if(atual!==s)return;
+  if(Number.isFinite(a.duration)&&a.duration>0&&s.alvo>=a.duration){erro(s,'O trecho está além da duração de '+voz+'.mp3.');return}
+  try{a.currentTime=s.alvo}catch{erro(s,'Não foi possível localizar esse trecho.')}
+ }
+ a.onloadedmetadata=posicionar;
+ if(a.error)a.load();
+ posicionar();iniciar(s)
+}
+function pedir(e,voz,ab=false,pos=0){
+ if(!pode(e,voz)||(ab&&!duas(e)))return;if(e!==selecionado)escolher(e);
+ if(e.automatico){reproduzir(e,voz,ab,pos);return}
+ if(ab)return;
+ parar(false);pendente={e,voz,pos};$('#alerta').textContent=e.termo;$('#motivo').textContent=e.motivo||'Fala reservada para consulta.';
+ $('#alternativa').textContent=e.alternativa?'Alternativa sugerida — '+e.alternativa:'';
+ $('#confirmar').textContent='Ouvir '+voz+' uma vez';$('#aviso').showModal()
+}
+$('#aviso').onclose=()=>{pendente=null};
+$('#cancelar').onclick=()=>$('#aviso').close();
+$('#confirmar').onclick=()=>{let p=pendente;pendente=null;$('#aviso').close();if(p&&p.e===selecionado)reproduzir(p.e,p.voz,false,p.pos,true)};
+$('#principal').onclick=()=>{
+ if(!atual){pedir(selecionado,pode(selecionado,ultima)?ultima:pode(selecionado,"SP")?"SP":"RJ",false,desloc);return}
+ if(atual.pausado){iniciar(atual);return}
+ atual.pausado=true;clearTimeout(relogio);atual.a.pause();controles();avisar('Em pausa')
+};
+$('#parar').onclick=()=>{parar();avisar('Reprodução interrompida.')};
+for(let v of ['SP','RJ'])$('#tocar'+v).onclick=()=>pedir(selecionado,v);
+$('#comparar').onclick=()=>pedir(selecionado,'SP',true);
+document.addEventListener('keydown',ev=>{
+ if(ev.defaultPrevented||ev.ctrlKey||ev.altKey||ev.metaKey||ev.repeat||ev.target.closest?.('input,select,textarea,dialog,[contenteditable]')||$('#aviso').open)return;
+ const v=ev.key.toLowerCase()==='a'?'SP':ev.key.toLowerCase()==='b'?'RJ':null;
+ if(v&&pode(selecionado,v))$('#tocar'+v).click()
+});
+$('#giro').onclick=()=>{if(atual?.voz==='giro'){parar();avisar('Giro interrompido.')}else reproduzir(null,'giro',false)};
+$('#ponto').oninput=e=>{
+ if(!valido(selecionado))return;
+ progresso(+e.target.value*dur(selecionado)/1000);
+ if(atual?.e===selecionado){let s=atual;s.a.muted=true;s.alvo=s.inicio+desloc;if(desloc>=dur(selecionado)){parar(false);avisar('Fim do trecho.');return}s.a.currentTime=s.alvo;vigiar(s)}
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&atual&&!atual.pausado)$('#principal').click()});
+function mostrar(){
+ const a=pagina*quantidade,b=Math.min(a+quantidade,lista.length),total=Math.ceil(lista.length/quantidade);
+ $('#lista').replaceChildren();
+ for(let e of lista.slice(a,b)){
+  let artigo=el('article',null,'registro'+(e.automatico?'':' aviso'));artigo.dataset.id=e.id;artigo.setAttribute('aria-current',String(e===selecionado));
+  const nome=el('button',null,'escolher');nome.append(el('b',e.termo),el('small',e.grupo+' · '+(valido(e)?seg(dur(e)):'Sem tempo')+(duas(e)?'':tem(e)?pode(e,'SP')?' · Só SP':' · Só RJ':' · Sem áudio')));
+  nome.onclick=()=>{escolher(e);$('.studio').scrollIntoView({block:'start'})};
+  const par=el('div',null,'par');
+  for(let v of regiao==='ambas'?['SP','RJ']:[regiao]){
+   let botao=el('button',null,'cor'+v);botao.innerHTML=icone(false)+v;botao.disabled=!pode(e,v);if(botao.disabled)botao.title=v+' indisponível para esta entrada';
+   botao.setAttribute('aria-label',(botao.disabled?'Indisponível ':'Ouvir ')+v+' · '+e.termo+(e.automatico?'':' · somente consulta'));
+   botao.onclick=()=>{pedir(e,v);if(e.automatico)$('.studio').scrollIntoView({block:'start'})};par.append(botao)
+  }
+  artigo.append(el('span',e.id,'id'),nome,el('span',e.automatico?'Liberada':'Só consulta','estado'+(e.automatico?'':' reserva')),par);$('#lista').append(artigo)
+ }
+ if(!lista.length){const vazio=el('p',banco.length?'Nenhum resultado. Tente outra palavra ou limpe os filtros.':'Confira se Banco.js está na mesma pasta deste arquivo.');vazio.id='vazio';$('#lista').append(vazio)}
+ $('#resumo').textContent=lista.length?fmt(a+1)+'–'+fmt(b)+' de '+fmt(lista.length)+' entradas':'0 entradas';
+ $('#ant').disabled=!pagina;$('#prox').disabled=pagina>=total-1;$('.paginacao').style.display=total>1?'flex':'none';
+ $('#pag').replaceChildren(...Array.from({length:total},(_,i)=>new Option('Pág. '+(i+1)+' de '+total,i,false,i===pagina)))
+}
+function filtrar(){
+ let q=norm($('#q').value),uso=$('#curadoria').value,grupo=$('#secao').value;
+ lista=banco.filter(e=>(!grupo||e.grupo===grupo)&&(uso==='tudo'||e.automatico===(uso==='sim'))&&(modo==='tudo'||falado(e)===(modo==='falas'))&&pesquisa.get(e.id).includes(q));
+ for(let b of todos('[data-modo]'))b.setAttribute('aria-pressed',String(b.dataset.modo===modo));
+ for(let b of todos('[data-voz]'))b.setAttribute('aria-pressed',String(b.dataset.voz===regiao));
+ pagina=0;mostrar()
+}
+for(let b of todos('[data-modo]'))b.onclick=()=>{modo=b.dataset.modo;$('#secao').value='';filtrar()};
+for(let b of todos('[data-voz]'))b.onclick=()=>{regiao=b.dataset.voz;if(regiao!=='ambas')ultima=regiao;filtrar()};
+for(let g of [...new Set(banco.map(e=>e.grupo))].sort((a,b)=>a.localeCompare(b,'pt-BR')))$('#secao').add(new Option(g,g));
+$('#q').oninput=filtrar;$('#secao').onchange=$('#curadoria').onchange=filtrar;
+$('#limpar').onclick=()=>{modo='tudo';regiao='ambas';$('#q').value=$('#secao').value='';$('#curadoria').value='tudo';filtrar()};
+function ir(p){pagina=p;mostrar();$('.catalogo').scrollIntoView({block:'start'})}
+$('#ant').onclick=()=>ir(pagina-1);$('#prox').onclick=()=>ir(pagina+1);$('#pag').onchange=e=>ir(+e.target.value);
+const liberados=banco.filter(e=>e.automatico);
+$('#total').textContent=fmt(banco.length);$('#permitidos').textContent=fmt(liberados.length);$('#reservas').textContent=fmt(banco.length-liberados.length);
+filtrar();controles();if(banco.length)escolher(porId.get(location.hash.slice(1))||liberados[0]||banco[0]);
+else{$('#frase').textContent='Catálogo indisponível';avisar('Banco.js não foi carregado.',true)}
+</script></body></html>
