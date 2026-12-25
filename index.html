@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>Mete Marcha · Avenida</title>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>Só Marcha · Avenida</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0c1012;color:#fff;font:500 16px Arial,sans-serif;user-select:none;touch-action:none}
 :root{--lime:#c1f82d;--shade:#11171a;--dim:#adbbc4}
@@ -76,11 +76,11 @@ h1,h2,p{margin:0}h1{font-size:clamp(24px,7vh,72px)}.micro,.tag{font-size:clamp(1
 </style></head><body>
 <canvas id="view"></canvas>
 <main class="full" id="menu"><div class="inner">
-<header><h1 data-titulo>Mete <i>Marcha</i></h1><span class="tag">RUA 3D • 09</span></header>
+<header><h1 data-titulo>Só <i>Marcha</i></h1><span class="tag">RUA 3D • 09</span></header>
 <div id="maps"><button class="location selected"><b class="cap">Morro da Lua de Zinco</b></button><button class="location"><b class="cap">Vila das Sete Pipas</b></button><button class="location"><b class="cap">Baixada do Gol de Luz</b></button></div>
 <div id="lados"><button class="lado selected" aria-pressed="true">Piloto de fuga</button><button class="lado" aria-pressed="false">Polícia</button></div><div class="rack"><div><div class="name" id="pickName"></div><div class="micro" id="best"></div></div><div><button class="stage selected">Hoje é dia de fluxo · 10 min</button><button class="stage">Trânsito · 480 m</button></div><button id="garage">Gráficos · Alto</button></div>
 <div class="footer"><div><p id="notice">Monte o kit, evite os bloqueios e chegue ao fluxo. Aros verdes recuperam vantagem.</p><p id="guide">W acelera · A/D vira · Espaço dá grau · C troca a câmera · P pausa</p><span class="micro">Perseguição encenada em pista fechada</span></div><button class="go" id="start">Montar kit &nbsp; ›</button></div>
-<nav aria-label="Menu do jogo" class="gf-nav"><a href="Frota-500.html">Oficina</a><a href="Mete-Marcha-Guidao.html">Guidão</a><a href="Explorar-Rua-3D.html">Explorar 3D</a><a href="Revisao-de-girias.html">Revisão das gírias</a><a href="Elenco.html">Elenco</a></nav></div></main>
+<nav aria-label="Menu do jogo" class="gf-nav"><a href="Frota-500.html">Oficina</a><a href="So-Marcha-Guidao.html">Guidão</a><a href="Explorar-Rua-3D.html">Explorar 3D</a><a href="Revisao-de-girias.html">Revisão das gírias</a><a href="Elenco.html">Elenco</a></nav></div></main>
 
 <section id="frota" hidden>
 <header><div><span class="micro">POLÍCIA &nbsp; / &nbsp; ESCOLHA A BARCA</span><h1 id="fTitle">Tática</h1></div><button id="sairFrota">← Voltar</button></header>
@@ -55959,7 +55959,7 @@ function perfilGF(id,gesto){
  const mulher=r()>.49,variar=c=>Math.max(0,Math.min(0xffffff,c+Math.floor(r()*21)*0x010101));
  return {id,codigo:'R'+String(id+1).padStart(4,'0'),mulher,idade,pele,cabelo,camisa:variar(a(cores)),calca:a([0x1b2332,0x263843,0x243858,0x151619,0x475875,0x8f9dac,0x3e668c,0xa09377,0x405464,0x364454,0xdbd3c4,0x22212b]),sapato:a([0x15171c,0xc7c8c4,0x1d2636,0x814733,0xe1dfd4,0x2b3347,0x422e28]),detalhe:a(cores),largura:+(.86+.32*r()).toFixed(4),altura:+((mulher?1.55:1.62)+r()*(mulher?.27:.32)).toFixed(4),gesto:gesto||['andar','conversar','celular','torcer','servir','acenar'][id%6]}
 }
-// Mete Marcha · vestuário articulado de adultos em escala real. Sem mapas de textura ou referências faciais.
+// Só Marcha · vestuário articulado de adultos em escala real. Sem mapas de textura ou referências faciais.
 // Chamado uma vez por esqueleto. A escala global de estatura fica no grupo raiz.
 function vestirCorpoGF(T,ficha,detalhe,juntas){
  const {quadril:Q,tronco:C,pescoco:N,lados}=juntas;
@@ -58219,9 +58219,9 @@ function instrumentosN(T,g,mesh,caixa,tubo,oval,aco,preto,borracha,luva){
 }
 
 const origemN={value:new T.Vector3()},fachoN={value:new T.Vector3()};
-// Mete Marcha • Visão do piloto, lote N. Geometria própria em coordenadas de câmera.
+// Só Marcha • Visão do piloto, lote N. Geometria própria em coordenadas de câmera.
 let noGuidao=true,painelN;
-// Mete Marcha. Modelos originais em metros, eixo da marcha -Z. Requer apenas THREE r170.
+// Só Marcha. Modelos originais em metros, eixo da marcha -Z. Requer apenas THREE r170.
 // nome, família, desenho, compr., larg., altura, cintura, raio do pneu,
 // início e fim da cabine, inclinação horizontal de cada vidro, posição dos eixos.
 const familiasGFauto = [
@@ -58831,7 +58831,7 @@ function oficinaCarroGF(T,ctx){
  return g
 }
 
-// Mete Marcha · motocicletas originais. Unidade de construção em metros, frente em -Z.
+// Só Marcha · motocicletas originais. Unidade de construção em metros, frente em -Z.
 // [nome, família, perfil, entre-eixos, raio dianteiro, raio traseiro, largura traseira, banco, guidão, avanço da forquilha, descrição]
 const familiasMotoGF=[
  ['Gota','Motoneta elétrica','passo',1.16,.215,.215,.106,.71,.99,.13,'piso rebaixado e cubo elétrico'],
@@ -59844,7 +59844,7 @@ async function iniciarPasseioGF(){
  if(!location.hash.includes('visita'))return;
  mode='visita';map=location.hash.includes('noite')?2:0;phase=1;high=innerWidth>=800;police=false;
  $('menu').hidden=true;const box=document.createElement('div');box.id='visitar';
- box.innerHTML='<div class="tour"><b>Mete Marcha · Rua 3D</b><span id="onde">Carregando…</span><button id="luz">Trocar luz</button><button id="jogar">Jogar ↗</button></div><div id="local"><button data-m="22">Espetinho</button><button data-m="101">Avenida</button><button data-m="218">Escada</button><button data-m="329">Quadra</button></div><div id="pe"><button data-k="KeyA">◀</button><button data-k="KeyD">▶</button><span>Arraste para olhar · WASD para andar</span><button data-k="KeyS">↓</button><button data-k="KeyW">↑</button></div>';
+ box.innerHTML='<div class="tour"><b>Só Marcha · Rua 3D</b><span id="onde">Carregando…</span><button id="luz">Trocar luz</button><button id="jogar">Jogar ↗</button></div><div id="local"><button data-m="22">Espetinho</button><button data-m="101">Avenida</button><button data-m="218">Escada</button><button data-m="329">Quadra</button></div><div id="pe"><button data-k="KeyA">◀</button><button data-k="KeyD">▶</button><span>Arraste para olhar · WASD para andar</span><button data-k="KeyS">↓</button><button data-k="KeyW">↑</button></div>';
  document.body.appendChild(box);const chaves=new Set();
  let desliga=()=>chaves.clear();window.addEventListener('blur',desliga);
  for(let btn of box.querySelectorAll('[data-k]')){

@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>Mete Marcha · Guidão</title>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>Só Marcha · Guidão</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0c1012;color:#fff;font:500 16px Arial,sans-serif;user-select:none;touch-action:none}
 :root{--lime:#c1f82d;--shade:#11171a;--dim:#adbbc4}
@@ -75,7 +75,7 @@ h1,h2,p{margin:0}h1{font-size:clamp(24px,7vh,72px)}.micro,.tag{font-size:clamp(1
 </style></head><body>
 <canvas id="view"></canvas>
 <main class="full" id="menu"><div class="inner">
-<header><h1 data-titulo>Mete <i>Marcha</i></h1><span class="tag">PRÉVIA 04</span></header>
+<header><h1 data-titulo>Só <i>Marcha</i></h1><span class="tag">PRÉVIA 04</span></header>
 <div id="maps"><button class="location selected"><b class="cap">Morro da Lua de Zinco</b></button><button class="location"><b class="cap">Vila das Sete Pipas</b></button><button class="location"><b class="cap">Baixada do Gol de Luz</b></button></div>
 <div id="lados"><button class="lado selected" aria-pressed="true">Piloto de fuga</button><button class="lado" aria-pressed="false">Polícia</button></div><div class="rack"><div><div class="name" id="pickName"></div><div class="micro" id="best"></div></div><div><button class="stage selected">Hoje é dia de fluxo · 10 min</button><button class="stage">Teste curto</button></div><button id="garage">Gráficos · Alto</button></div>
 <div class="footer"><div><p id="notice">Monte o kit, evite os bloqueios e chegue ao fluxo. Aros verdes recuperam vantagem.</p><p id="guide">W acelera · A/D vira · Espaço dá grau · C troca a câmera · P pausa</p><span class="micro">Perseguição encenada em pista fechada</span></div><button class="go" id="start">Montar kit &nbsp; ›</button></div>
@@ -57309,7 +57309,7 @@ function instrumentosN(T,g,mesh,caixa,tubo,oval,aco,preto,borracha,luva){
 }
 
 const origemN={value:new T.Vector3()},fachoN={value:new T.Vector3()};
-// Mete Marcha • Visão do piloto, lote N. Geometria própria em coordenadas de câmera.
+// Só Marcha • Visão do piloto, lote N. Geometria própria em coordenadas de câmera.
 let noGuidao=true,painelN;
 function montarPainel(){
  const palco=new T.Scene(),cam=new T.PerspectiveCamera(54,1,.025,5),g=new T.Group();
